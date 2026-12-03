@@ -301,15 +301,77 @@ def gaps(x, L):
 
     return vics
 
+params = {
+    "s0": 2.0, #Desired distance when stationary (m)
+    "T": 1.2,   #Desired time headway (s)
+    "k_s": 0.4, #Sensitivity to distance (s⁻²)
+    "k_v": 0.8  #Sensitivity to relative velocity (s⁻¹)
+}
+
 # Decide whether each car accelerates or brakes. regle de prof a=f(s,v,\Delta v)
 def acceleration(gap, v, dv, params):
     # gap :Distance to the leader in m
     # v :Current velocity in m/s
     # dv :Leader's velocity minus our velocity in m/s
     # params :Dictionary of strategy parameters
+    s_d = params["s0"] + params["T"] * v
+    a_s = params["k_s"] * (gap - s_d) #If the car is too close, this term becomes negative
+    a_v = params["k_v"] * dv #If the car is approaching its leader, this term becomes negative so it tell to brak
 
-
+    return a_s + a_v
 
 # Move all vehicles forward by one time step and handle collisions.
-def step():
-    ...
+def step(x, v, dt, circuit, params, brake_vehicle=None):
+    L = circuit.L
+    N = len(x)
+
+    x = np.asarray(x, dtype=float)
+    v = np.asarray(v, dtype=float)
+    gap = gaps(x, L)
+    dv = np.roll(v, -1) - v
+
+    a = acceleration(gap, v, dv, params)
+    # Emergency braking (for scenario S3)
+    if brake_vehicle is not None:
+        a[brake_vehicle] = -9.0
+
+    a = np.clip(a, -9.0, 3.0)
+    x_new = x + v * dt
+    v_new = v + a * dt
+    v_new = np.clip(v_new, 0.0, 30.0)
+
+    # Effective acceleration before collision correction
+    a_applied = (v_new - v) / dt
+
+    # 8. Detect and resolve collisions
+    impacts = []
+    collided = set()
+    tolerance = 1e-9
+
+    # Repeat to handle chain collisions
+    for _ in range(N):
+        corrected = False
+        for i in range(N - 1, -1, -1):
+            j = (i + 1) % N
+            leader_x = x_new[j]
+            if j == 0:
+                leader_x += L
+            gap_i = leader_x - x_new[i] - VEH_LENGTH
+            if gap_i < -tolerance:
+                # Record collision once per follower per step
+                if i not in collided:
+                    impact_speed = max(0.0, v_new[i] - v_new[j])
+                    impacts.append(impact_speed)
+                    collided.add(i)
+                x_new[i] = leader_x - VEH_LENGTH
+                v_new[i] = v_new[j]
+                corrected = True
+
+        # Stop if all collisions have been resolved
+        if not corrected:
+            break
+
+    if np.any(gaps(x_new, L) < -tolerance):
+        raise RuntimeError("Unresolved vehicle overlap")
+    
+    return x_new, v_new, a_applied, impacts
