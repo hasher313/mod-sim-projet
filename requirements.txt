@@ -1,0 +1,8 @@
+numpy
+scipy
+matplotlib
+pandas<3      # pandas 3.x est bloqué par Windows (Smart App Control) sur certains PC
+tqdm
+ipywidgets    # barre de progression propre dans le notebook
+ipykernel     # pour lancer le notebook dans VS Code
+notebook      # pour lancer le notebook dans le navigateur (jupyter notebook)
