@@ -321,7 +321,8 @@ def acceleration(gap, v, dv, params):
     return a_s + a_v
 
 # Move all vehicles forward by one time step and handle collisions.
-def step(x, v, dt, circuit, params, brake_vehicle=None):
+def step(x, v, dt, circuit, params, brake_vehicle=None, accel_fn=acceleration):
+    # accel_fn : la stratégie f(gap, v, dv, params) à utiliser (par défaut la baseline)
     L = circuit.L
     N = len(x)
 
@@ -330,7 +331,7 @@ def step(x, v, dt, circuit, params, brake_vehicle=None):
     gap = gaps(x, L)
     dv = np.roll(v, -1) - v
 
-    a = acceleration(gap, v, dv, params)
+    a = accel_fn(gap, v, dv, params)
     # Emergency braking (for scenario S3)
     if brake_vehicle is not None:
         a[brake_vehicle] = -9.0
