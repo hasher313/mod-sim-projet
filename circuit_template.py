@@ -286,7 +286,6 @@ def print_neighbours_table(veh, L):
     return (df.style.format({"s [m]": "{:.1f}", "v [m/s]": "{:.1f}", **{c: "{:.1f}" for c in cols_gap}}, na_rep="—")
     .background_gradient(subset=cols_gap, cmap="RdYlGn", vmin=0, vmax=60).set_caption("Voisins de chaque véhicule (gap = pare-chocs à pare-chocs)"))
 
-
 # Calculate the distance between each car and its leader
 def gaps(x, L):
     # x Positions of all vehicles : numpy array
