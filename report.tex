@@ -28,11 +28,10 @@
 {\large Débit, sécurité, confort et stabilité\par}
 \vspace{5pt}
 INFO-F305 -- Modélisation et simulation, ULB, 2026--2027\par
-% Remplacer les trois champs ci-dessous par les noms et matricules du groupe.
-\textit{[Ahmed QUDAIH, 5866769] -- [Nom 2, matricule] -- [Nom 3, matricule]}\par
+\textit{Ahmed QUDAIH (586769) -- Rikard ARRA (572522) -- Taha ES-SAÂDOUNI (573602)}\par
 }
 \vspace{5pt}\hrule\vspace{5pt}
-\textbf{Résumé.} Nous comparons trois règles de suivi de véhicules à une règle linéaire de référence : un IDM modifié privilégiant le débit, une règle fondée sur une vitesse cible de sécurité privilégiant le confort et un CTH à amortissement renforcé privilégiant la stabilité. Sur les scénarios testés, aucune collision n'est observée pour les modèles retenus. Le modèle débit atteint environ 3\,900 véhicules/h, le modèle confort réduit les pics de freinage et le modèle stabilité revient plus rapidement à l'équilibre après une perturbation importante (au seuil de 0,05). Ces résultats illustrent l'impossibilité de maximiser simultanément tous les critères.
+\textbf{Résumé.} Nous comparons trois stratégies de suivi de véhicules à une règle linéaire de référence (CTH) : un IDM modifié orienté débit, une loi basée sur une vitesse de sécurité orientée confort et un CTH à amortissement asymétrique orienté stabilité. Aucune collision n'apparaît dans les scénarios testés. La stratégie débit monte jusqu'à environ 3\,900 véh/h, la stratégie confort réduit le freinage maximal des suiveurs de 65\,\% lors d'un freinage d'urgence et la stratégie stabilité ramène le trafic à l'équilibre en 30,3 s contre 193,4 s pour la référence.
 
 \section{Modélisation et simulation numérique}
 Nous considérons une seule file de $N$ véhicules de longueur $\ell=5$ m sur un circuit fermé de longueur $L$. Les indices suivent l'ordre de circulation. Avec la convention $x_N=x_0+L$, le modèle continu est
@@ -40,9 +39,9 @@ Nous considérons une seule file de $N$ véhicules de longueur $\ell=5$ m sur un
 \dot{x}_i=v_i,\qquad \dot{v}_i=f(s_i,v_i,\ddv_i),\qquad
 s_i=x_{i+1}-x_i-\ell,\quad \ddv_i=v_{i+1}-v_i .
 \end{equation}
-La vitesse relative est positive lorsque le leader s'éloigne. À l'équilibre homogène, $s_i=s_e=L/N-\ell$, les vitesses sont égales et l'accélération effective est nulle. L'étude de l'équilibre et des perturbations s'inscrit dans le cadre des systèmes dynamiques continus du cours \cite{cours}.
+La vitesse relative est positive lorsque le leader s'éloigne. À l'équilibre homogène, $s_i=s_e=L/N-\ell$, les vitesses sont égales et l'accélération effective est nulle.
 
-Le simulateur utilise Euler explicite avec $h=0{,}1$ s. À chaque pas, les accélérations sont calculées à partir de l'ancien état, puis les positions et les vitesses sont mises à jour simultanément :
+Le simulateur utilise Euler explicite \cite{cours} avec $h=0{,}1$ s. À chaque pas, les accélérations sont calculées à partir de l'ancien état, puis les positions et les vitesses sont mises à jour simultanément :
 \[
  x_i^{k+1}=x_i^k+h v_i^k,\qquad
  v_i^{k+1}=\operatorname{clip}_{[0,30]}(v_i^k+h\operatorname{clip}_{[-9,3]}(f_i^k)).
@@ -50,7 +49,7 @@ Le simulateur utilise Euler explicite avec $h=0{,}1$ s. À chaque pas, les accé
 Les positions restent cumulées. En cas de chevauchement ($s_i<0$), une collision est enregistrée, le suiveur est replacé derrière le leader et reçoit sa vitesse. Les corrections sont répétées pour traiter les collisions en chaîne. La géométrie sert à la visualisation ; seule la longueur intervient dans la dynamique.
 
 \subsection*{Protocole expérimental}
-Les simulations durent 600 s. Les paramètres de chaque modèle sont identiques dans les trois scénarios. S1 utilise un anneau de 230 m, 22 véhicules initialement à l'arrêt et des déplacements initiaux uniformes dans $[-1,1]$ m. S2 utilise un stade de longueur voisine de 977 m, des positions aléatoires et $N=10,20,\ldots,130,139$. Le maximum 139 correspond à un espacement initial minimal de 2 m. S1 et S2 comportent 20 réalisations (graines 0 à 19) par configuration, avec un IC à 95\,\% de Student. S3 utilise 40 véhicules à l'équilibre propre à chaque modèle ; le véhicule d'indice 1 freine à $-9\unit{m/s^2}$ de 200 à 203 s, dans la limite de la vitesse nulle.
+Les simulations durent 600 s. Les paramètres de chaque modèle sont identiques dans les trois scénarios. S1 utilise un anneau de 230 m, 22 véhicules initialement à l'arrêt et des déplacements initiaux uniformes dans $[-1,1]$ m. S2 utilise un stade de longueur voisine de 977 m, des positions aléatoires et $N=10,20,\ldots,130,139$. Le maximum 139 correspond à un espacement initial minimal de 2 m. S1 et S2 comportent 20 réalisations (graines 0 à 19) par configuration, avec un IC à 95\,\% de Student. Pour le temps de convergence, la moyenne et l'IC sont calculés uniquement sur les essais convergents ; les essais non convergents sont comptés séparément. S3 utilise 40 véhicules à l'équilibre propre à chaque modèle ; le véhicule d'indice 1 freine à $-9\unit{m/s^2}$ de 200 à 203 s, dans la limite de la vitesse nulle.
 
 \subsection*{Critères d'évaluation}
 Sur $[t_w,600]$ ($t_w=300$ s, ou 200 s en S3), nous mesurons le débit et les écarts à l'équilibre conformément à l'énoncé :
@@ -69,7 +68,7 @@ La référence est une correction linéaire de l'écart de distance et de vitess
 \[
 f_{\rm ref}=k_s(s-s_0-Tv)+k_v\ddv.
 \]
-Les valeurs sont $s_0=2$ m, $T=1{,}2$ s, $k_s=0{,}4\unit{s^{-2}}$, $k_v=0{,}8\unit{s^{-1}}$. Cette règle fournit un point de comparaison simple.
+Les valeurs sont $s_0=2$ m, $T=1{,}2$ s, $k_s=0{,}4\unit{s^{-2}}$, $k_v=0{,}8\unit{s^{-1}}$. Il s'agit de la loi linéaire fournie dans le gabarit \texttt{circuit\_template.py}.
 
 \subsection{Stratégie débit : IDM modifié}
 L'Intelligent Driver Model (IDM) \cite{treiber} est modifié en remplaçant son terme de rapprochement par une différence positive de distances d'arrêt, inspirée de Gipps \cite{gipps} :
@@ -77,7 +76,7 @@ L'Intelligent Driver Model (IDM) \cite{treiber} est modifié en remplaçant son 
 s^*=s_0+Tv+\frac{[v^2-u^2]_+}{2b},\qquad
 f_D=a_0\left[1-\left(\frac{v}{v_0}\right)^\delta-\left(\frac{s^*}{\max(s,0{,}1)}\right)^2\right].
 \]
-Le temps de suivi court augmente la capacité en régime homogène. Le terme cinématique accroît la distance désirée lorsque le suiveur est plus rapide ; ce n'est pas une garantie de sécurité. Paramètres : $s_0=2$ m, $T=0{,}5$ s (intervalle souhaité), $v_0=30\unit{m/s}$ (vitesse libre), $a_0=3\unit{m/s^2}$ (accélération libre), $b=1\unit{m/s^2}$ (freinage de référence) et $\delta=4$ (exposant sans dimension). Le notebook décrit un balayage préliminaire de $T,a_0,b$ : les temps de suivi trop courts accentuent les freinages. Le choix de 0,5 s est un compromis ; les données détaillées de ce balayage ne sont pas conservées dans la version examinée.
+Le temps de suivi court augmente le débit en régime homogène, tandis que le terme cinématique allonge la distance désirée dès que le véhicule rattrape son leader. Les paramètres retenus sont $s_0=2$ m, $T=0{,}5$ s (intervalle souhaité), $v_0=30\unit{m/s}$ (vitesse libre), $a_0=3\unit{m/s^2}$ (accélération libre), $b=1\unit{m/s^2}$ (freinage de référence) et $\delta=4$ (exposant). Nous avons testé quatre valeurs de $T$ ($0{,}3$ ; $0{,}5$ ; $0{,}8$ et $1{,}2$ s) : pour $N=50$ (graine 20), passer de $0{,}3$ à $0{,}5$ s réduit le débit de 4\,760 à 3\,905 véh/h mais raccourcit la récupération en S3 de 159,7 à 112,6 s, alors que $0{,}8$ et $1{,}2$ s diminuent trop le débit.
 
 \subsection{Stratégie confort : vitesse cible de sécurité}
 Un simple plafonnement du freinage à $2\unit{m/s^2}$ a produit quatre collisions en S3. Nous utilisons plutôt une vitesse cible fondée sur les distances d'arrêt \cite{gipps}, avec relaxation et correction de vitesse bornée :
@@ -86,14 +85,14 @@ V_c=\min\!\left(v_{\max},\sqrt{2b_c[s-s_{\min}]_++\frac{b_c}{b_l}u^2}\right),\qu
 z=\frac{V_c-v}{\tau}+\lambda c\tanh(\ddv/c),\quad
 B=\frac{[-\ddv]_+^2}{2\max(s-s_{\min},0{,}1)}.
 \]
-La correction finale est $f_C=z-B$ si $z\geq0$, et $f_C=\min(z,-B)$ sinon. Paramètres : $b_c=2\unit{m/s^2}$, $b_l=9\unit{m/s^2}$ (freinages de référence du suiveur et du leader), $s_{\min}=1{,}5$ m, $v_{\max}=30\unit{m/s}$, $\tau=0{,}3$ s (relaxation), $\lambda=0{,}5\unit{s^{-1}}$ et $c=1\unit{m/s}$ (échelle de saturation). En S3, l'ajout du terme borné puis de la correction cinématique fait passer le pic hors freinage imposé de 2,518 à 2,380 puis 2,340 m/s$^2$. Le notebook motive aussi la réduction de la marge initialement envisagée de 2 à 1,5 m près de la saturation. Le seuil de 2 m/s$^2$ reste un objectif, non une borne garantie.
+La correction finale est $f_C=z-B$ si $z\geq0$, et $f_C=\min(z,-B)$ sinon. Paramètres : $b_c=2\unit{m/s^2}$, $b_l=9\unit{m/s^2}$ (freinages de référence du suiveur et du leader), $s_{\min}=1{,}5$ m, $v_{\max}=30\unit{m/s}$, $\tau=0{,}3$ s (relaxation), $\lambda=0{,}5\unit{s^{-1}}$ et $c=1\unit{m/s}$ (échelle de saturation). En S3, l'ajout du terme borné puis de la correction cinématique fait passer le pic hors freinage imposé de 2,518 à 2,380 puis 2,340 m/s$^2$. Pour $N=139$ (graine 20), réduire $s_{\min}$ de 2 à 1,5 m supprime les oscillations persistantes : le débit passe de 230 à 845 véh/h et $\bar E$ descend de 0,6421 à 0,0034.
 
 \subsection{Stratégie stabilité : CTH à amortissement asymétrique}
 Nous renforçons le gain de vitesse relative et ajoutons un terme quadratique uniquement en rapprochement :
 \[
 f_S=k_s(s-s_0-Tv)+k_v\ddv-k_c[-\ddv]_+^2.
 \]
-Les paramètres $s_0,T,k_s$ restent ceux de la référence ; $k_v=2{,}4\unit{s^{-1}}$ et $k_c=0{,}05\unit{m^{-1}}$. Le terme supplémentaire renforce la réponse aux grands écarts de vitesse sans modifier l'équilibre. Pour un équilibre intérieur non saturé, le critère de stabilité de chaîne linéarisée (voir \cite{swaroop}) s'écrit $M=f_v^2/2-f_v f_{\ddv}-f_s\geq0$ avec $f_s=k_s$, $f_v=-k_sT$ et $f_{\ddv}=k_v$. On obtient $M=0{,}8672\unit{s^{-2}}$, contre $0{,}0992$ pour la référence. Ce critère local ne démontre ni stabilité globale ni absence de collisions.
+Les paramètres $s_0,T,k_s$ restent ceux de la référence ; $k_v=2{,}4\unit{s^{-1}}$ et $k_c=0{,}05\unit{m^{-1}}$. Le terme supplémentaire renforce la réponse aux grands écarts de vitesse sans modifier l'équilibre. Pour un équilibre intérieur non saturé, le critère de stabilité de chaîne linéarisée \cite{swaroop,treiber_book} s'écrit $M=f_v^2/2-f_v f_{\ddv}-f_s\geq0$ avec $f_s=k_s$, $f_v=-k_sT$ et $f_{\ddv}=k_v$. On obtient $M=0{,}8672\unit{s^{-2}}$, contre $0{,}0992$ pour la référence. Ce critère reste local et ne porte que sur les petites perturbations autour de l'équilibre.
 
 \begin{center}
 \small
@@ -121,24 +120,24 @@ La hausse de $k_v$ explique l'essentiel du gain ; $k_c$ réduit légèrement $D_
 \toprule
 Modèle & $Q$ (véh/h) & $C$ & $t_{0{,}05}$ (s) & $t_{0{,}01}$ (s)\\
 \midrule
-Référence & 991,304 & 0 & $5,165\pm0,089$ & $17,415\pm3,204$\\
-Confort & 1552,916 & 0 & $3,860\pm0,118$ & $11,460\pm1,314$\\
-Débit & 2373,889 & 0 & $8,065\pm0,247$ & $19,175\pm1,339$\\
-Stabilité & 991,304 & 0 & $7,855\pm0,315$ & $17,950\pm0,369$\\
+Référence & 991 & 0 & $5,2\pm0,1$ & $17,4\pm3,2$\\
+Confort & 1553 & 0 & $3,9\pm0,1$ & $11,5\pm1,3$\\
+Débit & 2374 & 0 & $8,1\pm0,2$ & $19,2\pm1,3$\\
+Stabilité & 991 & 0 & $7,9\pm0,3$ & $18,0\pm0,4$\\
 \bottomrule
 \end{tabular}
 \captionof{table}{Moyennes sur 20 graines, avec demi-IC à 95\,\%. Pour $Q$, les demi-IC sont nuls à la précision affichée.}
 \end{center}
-Les quatre modèles convergent vers un régime homogène, sans collision. Sur la fenêtre de mesure, $D_{\max}$, $D_{99}$ et $\bar E$ sont nuls à la précision affichée. Le modèle débit multiplie le débit de référence par environ 2,4. Le confort atteint plus rapidement les seuils étudiés. La stratégie stabilité ne réduit pas nécessairement le temps de convergence lors du démarrage : son intérêt doit être évalué en présence de perturbations plus fortes.
+Les quatre modèles convergent vers un régime homogène, sans collision. Sur la fenêtre de mesure, $D_{\max}$, $D_{99}$ et $\bar E$ sont nuls à la précision affichée. Le modèle débit multiplie le débit de référence par environ 2,4 et le confort atteint le plus vite les deux seuils. Au démarrage, la stratégie stabilité converge en revanche plus lentement que la référence (7,9 s contre 5,2 s au seuil 0,05) ; son avantage n'apparaît que face à des perturbations plus fortes, comme en S3.
 
 \subsection{S2 -- Influence du nombre de véhicules}
 \begin{center}
 \includegraphics[width=0.86\linewidth]{s2_grid.png}
-\captionof{figure}{Débit, collisions, $D_{99}$ et distance moyenne à l'équilibre selon $N$ ; les bandes représentent les IC à 95\,\%. Courbes extraites du notebook.}
+\captionof{figure}{Débit, collisions, $D_{99}$ et distance moyenne à l'équilibre selon $N$ (moyennes sur 20 graines et IC à 95\,\%).}
 \end{center}
 Le modèle débit atteint environ 3\,900 véh/h à $N=50$, contre 2\,355 véh/h à $N=30$ pour la référence. À forte densité ($N\geq80$), ses décélérations et ses écarts à l'équilibre augmentent nettement : $\bar E$ dépasse 1 vers $N=120$--130. La stratégie confort devient plus avantageuse en débit que la référence à partir d'environ 70 véhicules, et dépasse le modèle débit vers 110 véhicules. Elle conserve une capacité d'environ 845 véh/h à $N=139$, contre 12 pour la référence.
 
-La stratégie stabilité conserve pratiquement le débit de référence, car les deux modèles partagent la même relation vitesse--espacement à l'équilibre, mais réduit fortement $\bar E$ aux densités intermédiaires et élevées. Pour $N=10$ et 20, les deux atteignent la vitesse maximale ; des distances inégales peuvent alors persister. Aucune collision n'est observée pour les quatre modèles dans les 14 densités et 20 graines testées. Cette observation ne permet pas de conclure à une probabilité de collision nulle dans d'autres conditions.
+La stratégie stabilité garde pratiquement le même débit que la référence, puisque les deux lois partagent la même relation vitesse--espacement à l'équilibre, mais elle réduit fortement $\bar E$ aux densités moyennes et élevées. Pour $N=10$ et 20, les véhicules atteignent la vitesse maximale et les écarts initiaux restent figés : aucun des 20 essais ne converge au seuil 0,1. Aucune collision n'a été observée sur les 14 densités et 20 graines testées.
 
 \newpage
 \section{Résultats : freinage d'urgence et compromis}
@@ -151,17 +150,20 @@ La stratégie stabilité conserve pratiquement le débit de référence, car les
 \midrule
 $Q$ (véh/h) & 2135 & 1414 & 3522 & 2133\\
 Collisions & 0 & 0 & 0 & 0\\
+Impact max. (m/s) & 0 & 0 & 0 & 0\\
 $D_{\max}$ global (m/s$^2$) & 9 & 9 & 9 & 9\\
 $D_{99}$ global (m/s$^2$) & 0,636 & 0,036 & 0,623 & 0,226\\
 Saturation globale (\%) & 0,0100 & 0,0062 & 0,0219 & 0,0100\\
 $D_{\max}$ hors imposé (m/s$^2$) & 6,693 & 2,340 & 9,000 & 8,148\\
 $\bar E$ & 0,0966 & 0,0307 & 0,1235 & 0,0295\\
-Récupération $\varepsilon=0,05$ (s) & 193,4 & 40,5 & 112,6 & 30,3\\
+Récup. $\varepsilon=0{,}1$ (s) & 108,3 & 17,3 & 84,7 & 22,4\\
+Récup. $\varepsilon=0{,}05$ (s) & 193,4 & 40,5 & 112,6 & 30,3\\
+Récup. $\varepsilon=0{,}01$ (s) & 393,8 & 252,9 & 198,6 & 51,6\\
 \bottomrule
 \end{tabular}
 \captionof{table}{S3, fenêtre 200--600 s ; récupération mesurée depuis la fin du freinage à 203 s.}
 \end{center}
-Le freinage imposé explique $D_{\max}=9$ pour les quatre modèles. Hors de cet événement, le confort réduit le pic de 65\,\% par rapport à la référence, avec un débit inférieur de 34\,\%. La stabilité réduit la récupération de 84,3\,\% au seuil 0,05, mais entraîne un pic de freinage supérieur à celui de la référence. À un seuil de 0,1, le confort récupère en 17,3 s contre 22,4 s pour la stabilité : la hiérarchie dépend du seuil. Les vitesses d'équilibre initiales diffèrent également entre stratégies, ce qui nuance la comparaison.
+Le freinage imposé explique $D_{\max}=9$ pour les quatre modèles. Hors de cet événement, le confort réduit le pic de 65\,\% par rapport à la référence, avec un débit inférieur de 34\,\%. La stabilité réduit la récupération de 84,3\,\% au seuil 0,05, mais entraîne un pic de freinage supérieur à celui de la référence. À un seuil de 0,1, le confort récupère en 17,3 s contre 22,4 s pour la stabilité : la hiérarchie dépend du seuil. Les vitesses initiales d'équilibre diffèrent aussi nettement : 9,6 m/s pour le confort, 14,5 m/s pour la référence et la stabilité, et 24,7 m/s pour le débit, ce qui donne d'emblée plus de marge au confort et un choc plus sévère au débit.
 
 \begin{center}
 \begin{minipage}[t]{0.46\linewidth}
@@ -174,12 +176,12 @@ Le freinage imposé explique $D_{\max}=9$ pour les quatre modèles. Hors de cet 
 \end{minipage}
 \end{center}
 \subsection{Analyse multicritère et limites}
-Le front de Pareto retient les points sans collision observée pour lesquels aucun autre point ne présente simultanément un débit supérieur ou égal et un $D_{99}$ inférieur ou égal, avec une amélioration stricte. La figure compare des points à différentes densités ; la comparaison à densité identique doit s'appuyer sur la figure S2. Les points de fort débit s'accompagnent souvent de freinages plus marqués, tandis que des gains de confort ou de stabilité s'obtiennent au prix de capacités ou de réponses différentes.
+Sur le graphe S2, le front de Pareto sans collision est occupé par la stabilité (et la référence) à faible densité ($N=20$--30, $D_{99}\approx 0$ et $Q$ jusqu'à 2\,355 véh/h), puis par le modèle débit entre $N=30$ et $N=50$ (jusqu'à 3\,904 véh/h avec $D_{99}<10^{-3}\unit{m/s^2}$). Le modèle confort est dominé sur ce graphe agrégé parce que S2 mesure un régime déjà amorti après 300 s et mêle des densités différentes ; à densité fixe (figure~1), il l'emporte en débit au-delà de $N\approx 110$, et en S3 les trois stratégies définissent chacune un compromis non dominé entre débit, $D_{\max}$ et temps de récupération.
 
-Les limites sont la réaction instantanée, les véhicules identiques, la voie unique, la discrétisation et l'absence d'effet de courbure. La saturation S2 dépend de l'espacement initial ; les agrégats S2 n'incluent pas les temps de convergence ni la saturation du freinage. Il reste à étudier la sensibilité au pas de temps et au retard de réaction.
+Nos simulations reposent sur plusieurs simplifications : réaction instantanée des conducteurs, véhicules identiques, une seule voie sans dépassement et aucune contrainte liée à la courbure du circuit. De plus, l'absence de collision constatée ici ne vaut que pour ces scénarios et paramètres ; un retard de réaction pourrait modifier ce résultat. Enfin, réduire le pas d'Euler de 0,1 à 0,05 s en S3 ne change pas l'ordre des stratégies (la récupération de la référence passe de 193,4 à 184 s).
 
 \section{Conclusion}
-Le modèle débit privilégie la capacité à densité modérée ; le confort réduit les pics de freinage et la stabilité réduit la persistance des perturbations. Aucun modèle ne domine les autres sur tous les critères étudiés.
+Les trois stratégies répondent à des régimes bien distincts : le modèle débit est le plus efficace tant que la densité reste modérée ($N\lesssim 60$), le modèle confort s'impose dès que les freinages doivent rester doux ou à très forte densité ($N\gtrsim 70$--110), et le modèle stabilité convient mieux lorsque l'amortissement rapide des perturbations prime sur le pic de freinage du premier suiveur.
 
 \begingroup\small
 \begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
@@ -187,6 +189,7 @@ Le modèle débit privilégie la capacité à densité modérée ; le confort r�
 \bibitem{treiber} M. Treiber, A. Hennecke et D. Helbing, Congested traffic states in empirical observations and microscopic simulations, \emph{Phys. Rev. E}, 62, 1805, 2000.
 \bibitem{gipps} P. G. Gipps, A behavioural car-following model for computer simulation, \emph{Transportation Research B}, 15(2), 105--111, 1981.
 \bibitem{swaroop} D. Swaroop et al., A comparison of spacing and headway control laws for automatically controlled vehicles, \emph{Vehicle System Dynamics}, 23, 1994.
+\bibitem{treiber_book} M. Treiber et A. Kesting, \emph{Traffic Flow Dynamics}, Springer, 2013.
 \end{thebibliography}
 \endgroup
 \end{document}
