@@ -120,10 +120,10 @@ La hausse de $k_v$ explique l'essentiel du gain ; $k_c$ réduit légèrement $D_
 \toprule
 Modèle & $Q$ (véh/h) & $C$ & $t_{0{,}05}$ (s) & $t_{0{,}01}$ (s)\\
 \midrule
-Référence & 991 & 0 & $5,2\pm0,1$ & $17,4\pm3,2$\\
-Confort & 1553 & 0 & $3,9\pm0,1$ & $11,5\pm1,3$\\
-Débit & 2374 & 0 & $8,1\pm0,2$ & $19,2\pm1,3$\\
-Stabilité & 991 & 0 & $7,9\pm0,3$ & $18,0\pm0,4$\\
+Référence & 991 & 0 & $5{,}2\pm0{,}1$ & $17{,}4\pm3{,}2$\\
+Confort & 1553 & 0 & $3{,}9\pm0{,}1$ & $11{,}5\pm1{,}3$\\
+Débit & 2374 & 0 & $8{,}1\pm0{,}2$ & $19{,}2\pm1{,}3$\\
+Stabilité & 991 & 0 & $7{,}9\pm0{,}3$ & $18{,}0\pm0{,}4$\\
 \bottomrule
 \end{tabular}
 \captionof{table}{Moyennes sur 20 graines, avec demi-IC à 95\,\%. Pour $Q$, les demi-IC sont nuls à la précision affichée.}
@@ -143,7 +143,8 @@ La stratégie stabilité garde pratiquement le même débit que la référence, 
 \section{Résultats : freinage d'urgence et compromis}
 \subsection{S3 -- Propagation d'une perturbation}
 \begin{center}
-\small\setlength{\tabcolsep}{4.5pt}
+\vspace{-4pt}
+\small\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{0.88}
 \begin{tabular}{lrrrr}
 \toprule
  & Référence & Confort & Débit & Stabilité\\
@@ -162,29 +163,34 @@ Récup. $\varepsilon=0{,}01$ (s) & 393,8 & 252,9 & 198,6 & 51,6\\
 \bottomrule
 \end{tabular}
 \captionof{table}{S3, fenêtre 200--600 s ; récupération mesurée depuis la fin du freinage à 203 s.}
+\vspace{-4pt}
 \end{center}
-Le freinage imposé explique $D_{\max}=9$ pour les quatre modèles. Hors de cet événement, le confort réduit le pic de 65\,\% par rapport à la référence, avec un débit inférieur de 34\,\%. La stabilité réduit la récupération de 84,3\,\% au seuil 0,05, mais entraîne un pic de freinage supérieur à celui de la référence. À un seuil de 0,1, le confort récupère en 17,3 s contre 22,4 s pour la stabilité : la hiérarchie dépend du seuil. Les vitesses initiales d'équilibre diffèrent aussi nettement : 9,6 m/s pour le confort, 14,5 m/s pour la référence et la stabilité, et 24,7 m/s pour le débit, ce qui donne d'emblée plus de marge au confort et un choc plus sévère au débit.
+Le freinage imposé explique $D_{\max}=9$ pour tous les modèles. Hors imposé, le confort réduit le pic de 65\,\% par rapport à la référence (débit $-34\,\%$). La stabilité réduit la récupération de 84,3\,\% au seuil 0,05 mais freine plus fort que la référence (8,15 contre 6,69 m/s$^2$) ; au seuil 0,1, le confort récupère en 17,3 s contre 22,4 s pour la stabilité. Les vitesses d'équilibre initiales diffèrent aussi nettement : 9,6 m/s (confort), 14,5 m/s (référence, stabilité) et 24,7 m/s (débit), ce qui donne plus de marge au confort et un choc plus fort au débit.
 
 \begin{center}
-\begin{minipage}[t]{0.46\linewidth}
+\vspace{-6pt}
+\begin{minipage}[t]{0.39\linewidth}
 \centering\includegraphics[width=\linewidth]{s3_equilibre.png}
 \captionof{figure}{Retour à l'équilibre après freinage.}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.46\linewidth}
+\begin{minipage}[t]{0.39\linewidth}
 \centering\includegraphics[width=\linewidth]{pareto.png}
 \captionof{figure}{Front de Pareto des points S2.}
 \end{minipage}
+\vspace{-6pt}
 \end{center}
 \subsection{Analyse multicritère et limites}
-Sur le graphe S2, le front de Pareto sans collision est occupé par la stabilité (et la référence) à faible densité ($N=20$--30, $D_{99}\approx 0$ et $Q$ jusqu'à 2\,355 véh/h), puis par le modèle débit entre $N=30$ et $N=50$ (jusqu'à 3\,904 véh/h avec $D_{99}<10^{-3}\unit{m/s^2}$). Le modèle confort est dominé sur ce graphe agrégé parce que S2 mesure un régime déjà amorti après 300 s et mêle des densités différentes ; à densité fixe (figure~1), il l'emporte en débit au-delà de $N\approx 110$, et en S3 les trois stratégies définissent chacune un compromis non dominé entre débit, $D_{\max}$ et temps de récupération.
+Sur S2, le front de Pareto sans collision est occupé par la stabilité (et la référence) pour $N=20$--30 ($D_{99}\approx 0$, $Q\leq 2\,355$ véh/h), puis par le débit pour $N=30$--50 (jusqu'à 3\,904 véh/h avec $D_{99}<10^{-3}\unit{m/s^2}$). Le confort est dominé sur ce graphe agrégé car S2 mesure un régime déjà amorti après 300 s ; à densité fixe (figure~1), il l'emporte en débit au-delà de $N\approx 110$, et en S3 les trois stratégies définissent chacune un compromis non dominé entre débit, $D_{\max}$ et récupération.
 
-Nos simulations reposent sur plusieurs simplifications : réaction instantanée des conducteurs, véhicules identiques, une seule voie sans dépassement et aucune contrainte liée à la courbure du circuit. De plus, l'absence de collision constatée ici ne vaut que pour ces scénarios et paramètres ; un retard de réaction pourrait modifier ce résultat. Enfin, réduire le pas d'Euler de 0,1 à 0,05 s en S3 ne change pas l'ordre des stratégies (la récupération de la référence passe de 193,4 à 184 s).
+Nos simulations supposent une réaction instantanée, des véhicules identiques, une seule voie et aucune contrainte de courbure ; l'absence de collision observée ici ne vaut donc que pour ces scénarios sans retard. En S3, passer d'Euler $h=0{,}1$ à $0{,}05$ s conserve le classement des stratégies (récupération de la référence : 193,4 à 184 s).
 
+\vspace{-3pt}
 \section{Conclusion}
-Les trois stratégies répondent à des régimes bien distincts : le modèle débit est le plus efficace tant que la densité reste modérée ($N\lesssim 60$), le modèle confort s'impose dès que les freinages doivent rester doux ou à très forte densité ($N\gtrsim 70$--110), et le modèle stabilité convient mieux lorsque l'amortissement rapide des perturbations prime sur le pic de freinage du premier suiveur.
+Les trois stratégies couvrent des régimes distincts : le modèle débit domine à densité modérée ($N\lesssim 60$), le modèle confort s'impose pour limiter les freinages brusques ou à forte densité ($N\gtrsim 70$--110), et le modèle stabilité convient quand l'amortissement rapide des perturbations prime sur le pic du premier suiveur.
 
+\vspace{-4pt}
 \begingroup\small
-\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{-1pt}\setlength{\parskip}{0pt}
 \bibitem{cours} G. Bontempi, \emph{Modélisation et simulation}, syllabus INFO-F305, octobre 2026, chap. 4--6 et simulation statistique.
 \bibitem{treiber} M. Treiber, A. Hennecke et D. Helbing, Congested traffic states in empirical observations and microscopic simulations, \emph{Phys. Rev. E}, 62, 1805, 2000.
 \bibitem{gipps} P. G. Gipps, A behavioural car-following model for computer simulation, \emph{Transportation Research B}, 15(2), 105--111, 1981.
